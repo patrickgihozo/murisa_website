@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #17211b;
+  --foreground-muted: #536159;
+  --surface: #ffffff;
+  --surface-muted: #f4f7f5;
+  --surface-green: #eaf5ef;
+  --surface-blue: #edf3f8;
+  --surface-yellow: #fff8df;
+  --primary: #0878b9;
+  --primary-dark: #07537f;
+  --primary-light: #169bd5;
+  --primary-muted: #d9eff9;
+  --secondary: #113f67;
+  --heritage-green: #168253;
+  --accent: #f5c542;
+  --accent-dark: #d6a915;
+  --border: #dce5df;
+  --success: #168253;
+  --warning: #b86b00;
+  --error: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-green: var(--surface-green);
+  --color-surface-blue: var(--surface-blue);
+  --color-surface-yellow: var(--surface-yellow);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-primary-muted: var(--primary-muted);
+  --color-secondary: var(--secondary);
+  --color-heritage-green: var(--heritage-green);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body { font-size: 1.0625rem; line-height: 1.65; }
+a, button { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.home-page > section:nth-of-type(2) { background: var(--surface-yellow); }
+.home-page > section:nth-of-type(3) { background: var(--surface-blue); }
+.home-page > section:nth-of-type(2),
+.home-page > section:nth-of-type(3) {
+  background-image: linear-gradient(135deg, transparent 88%, color-mix(in srgb, var(--primary) 8%, transparent) 88%);
+  background-size: 72px 72px;
+}
+
+main:not(.home-page) > section { position: relative; isolation: isolate; overflow: hidden; }
+main:not(.home-page) > section {
+  background-color: var(--surface-blue);
+  background-image: linear-gradient(135deg, transparent 88%, color-mix(in srgb, var(--primary) 8%, transparent) 88%);
+  background-size: 72px 72px;
+}
+main:not(.home-page) > section > div { position: relative; z-index: 20; }
+main:not(.home-page) > header ~ section::before,
+main:not(.home-page) > header ~ section::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  width: 9rem;
+  height: 9rem;
+  pointer-events: none;
+  opacity: .18;
+}
+main:not(.home-page) > header ~ section::before {
+  border: .45rem solid var(--primary);
+  box-shadow: inset 0 0 0 .8rem white, inset 0 0 0 1.2rem var(--heritage-green), inset 0 0 0 2rem white, inset 0 0 0 2.4rem var(--accent);
+  rotate: 45deg;
+}
+main:not(.home-page) > header ~ section::after {
+  background: conic-gradient(from 30deg, var(--accent) 0 10%, transparent 10% 22%, var(--primary) 22% 32%, transparent 32% 44%, var(--heritage-green) 44% 54%, transparent 54% 66%, var(--secondary) 66% 76%, transparent 76% 88%, var(--accent) 88%);
+  clip-path: polygon(50% 0, 61% 30%, 93% 25%, 68% 50%, 93% 75%, 61% 70%, 50% 100%, 39% 70%, 7% 75%, 32% 50%, 7% 25%, 39% 30%);
+}
+header[data-page="United by heritage, driven by purpose"] ~ section::before { right: -3rem; top: 18%; }
+header[data-page="United by heritage, driven by purpose"] ~ section::after { left: 7%; bottom: -3rem; rotate: -17deg; }
+header[data-page="Leadership grounded in service"] ~ section::before { left: -3.5rem; bottom: 12%; rotate: 30deg; }
+header[data-page="Leadership grounded in service"] ~ section::after { right: 4%; top: -2rem; rotate: 21deg; }
+header[data-page="Events that connect and inspire"] ~ section::before { right: 9%; bottom: -4rem; rotate: 58deg; }
+header[data-page="Events that connect and inspire"] ~ section::after { left: -2rem; top: 28%; rotate: -9deg; }
+header[data-page="Our community in pictures"] ~ section::before { left: 4%; top: -4rem; rotate: 36deg; }
+header[data-page="Our community in pictures"] ~ section::after { right: -2rem; bottom: 16%; rotate: 33deg; }
+header[data-page="News and publications"] ~ section::before { right: -3rem; top: 38%; rotate: 51deg; }
+header[data-page="News and publications"] ~ section::after { left: 12%; bottom: -3.5rem; rotate: -23deg; }
+header[data-page="MURISA Constitution"] ~ section::before { left: -3rem; top: 12%; rotate: 39deg; }
+header[data-page="MURISA Constitution"] ~ section::after { right: 8%; bottom: -2.5rem; rotate: 12deg; }
+header[data-page="Your MURISA journey starts here"] ~ section::before { right: 5%; top: -4rem; rotate: 63deg; }
+header[data-page="Your MURISA journey starts here"] ~ section::after { left: -2.5rem; bottom: 22%; rotate: -31deg; }
+header[data-page="We would love to hear from you"] ~ section::before { left: 14%; bottom: -4rem; rotate: 28deg; }
+header[data-page="We would love to hear from you"] ~ section::after { right: -2rem; top: 17%; rotate: 18deg; }
+main:not(.home-page) > header ~ section:nth-of-type(even)::before { width: 6.5rem; height: 6.5rem; opacity: .14; }
+main:not(.home-page) > header ~ section:nth-of-type(even)::after { width: 11rem; height: 11rem; opacity: .14; }
+@media (max-width: 640px) {
+  main:not(.home-page) > header ~ section::before,
+  main:not(.home-page) > header ~ section::after { width: 6rem; height: 6rem; opacity: .1; }
+}
+
+@layer components {
+  .heading-2 { @apply text-3xl font-bold tracking-tight text-foreground sm:text-4xl; }
+  .body-large { @apply text-lg leading-8 text-foreground-muted; }
+  .eyebrow { @apply text-sm font-bold uppercase tracking-[0.18em] text-primary; }
+  .button { @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-sm font-bold; }
+  .button-accent { @apply bg-accent text-foreground hover:bg-accent-dark; }
+  .button-primary { @apply bg-primary text-white hover:bg-primary-dark; }
+  .button-outline-light { @apply border border-white/50 text-white hover:bg-white hover:text-primary; }
+  .text-link { @apply items-center gap-2 font-bold text-primary hover:text-primary-dark; }
+  .skip-link { @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-accent px-4 py-2 font-bold text-foreground focus:translate-y-0; }
+  .form-label { @apply mb-2 block text-sm font-bold text-foreground; }
+  .form-input { @apply w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted; }
+  .imigongo-band { @apply flex h-3 overflow-hidden; }
+  .imigongo-band span { @apply h-3 min-w-8 flex-1 -skew-x-45 border-r-4 border-surface; }
+  .imigongo-band span:nth-child(3n + 1) { @apply bg-accent; }
+  .imigongo-band span:nth-child(3n + 2) { @apply bg-heritage-green; }
+  .imigongo-band span:nth-child(3n) { @apply bg-secondary; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
