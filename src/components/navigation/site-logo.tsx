@@ -1,17 +1,19 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
-import { siteConfig } from "@/constants/site";
+import type { WebsiteSettings } from "@/sanity/lib/settings";
 
-export function SiteLogo() {
+export function SiteLogo({ settings }: { settings: WebsiteSettings }) {
   return (
-    <Link className="group flex items-center gap-3" href="/" aria-label="MURISA home">
+    <Link className="group flex items-center gap-3" href="/" aria-label={`${settings.name} home`}>
       <span className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-primary/15 bg-white shadow-sm transition-transform group-hover:scale-105 sm:size-24">
-        <Image src={siteConfig.logo.src} alt={siteConfig.logo.alt} fill sizes="96px" className="object-contain" priority />
+        <Image src={settings.logo.src} alt={settings.logo.alt} fill sizes="96px" className="object-contain" priority />
       </span>
       <span className="leading-tight">
-        <span className="block text-2xl font-extrabold tracking-wide text-primary">{siteConfig.name}</span>
-        <span className="hidden text-base text-foreground-muted sm:block">Makerere University</span>
+        <span className="block text-2xl font-extrabold tracking-wide text-primary">{settings.name}</span>
+        <span className="hidden max-w-64 text-sm leading-snug text-foreground-muted sm:block">
+          {settings.fullName}
+        </span>
       </span>
     </Link>
   );

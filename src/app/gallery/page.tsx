@@ -1,2 +1,9 @@
-import type { Metadata } from "next"; import { PageHeader } from "@/components/common/page-header"; import { GalleryCard } from "@/components/sections/gallery-card"; import { Container } from "@/components/ui/container"; import { albums } from "@/constants/content";
-export const metadata:Metadata={title:"Gallery",description:"Photos and videos from the MURISA community."};export default function Gallery(){return <main id="main-content"><PageHeader eyebrow="Moments together" title="Our community in pictures" description="Explore highlights from MURISA events, service projects, and celebrations."/><section className="py-16 sm:py-24"><Container><div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{albums.map(x=><GalleryCard key={x.title} album={x}/>)}</div><div className="mt-12 rounded-2xl border border-dashed border-primary/40 bg-primary-muted p-8 text-center"><h2 className="text-2xl font-bold">Videos coming soon</h2><p className="mt-2 text-foreground-muted">Event videos will be added when Cloudinary media management is connected.</p></div></Container></section></main>}
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/common/page-header";
+import { SectionHeading } from "@/components/common/section-heading";
+import { GalleryCard } from "@/components/sections/gallery-card";
+import { Container } from "@/components/ui/container";
+import { getGalleryAlbums } from "@/sanity/lib/gallery";
+import { getPageContent } from "@/sanity/lib/pages";
+export const metadata: Metadata = { title: "Gallery", description: "Photos from the MURISA community." };
+export default async function Gallery() { const [page, albums] = await Promise.all([getPageContent("gallery"), getGalleryAlbums()]); return <main id="main-content"><PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.introduction}/><section className="py-16 sm:py-24"><Container><SectionHeading title={page.sectionTitle}/><div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{albums.map(x=><GalleryCard key={x.title} album={x}/>)}</div></Container></section></main>; }

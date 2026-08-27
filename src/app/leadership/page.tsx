@@ -1,2 +1,47 @@
-import type { Metadata } from "next"; import { PageHeader } from "@/components/common/page-header"; import { SectionHeading } from "@/components/common/section-heading"; import { LeaderCard } from "@/components/sections/leader-card"; import { Container } from "@/components/ui/container"; import { founders,leaders } from "@/constants/content";
-export const metadata:Metadata={title:"Leadership",description:"Meet the MURISA Executive Committee and founders."}; export default function Leadership(){return <main id="main-content"><PageHeader eyebrow="Our people" title="Leadership grounded in service" description="Meet the students and founders who guide MURISA's work and community."/><section className="py-16 sm:py-24"><Container><SectionHeading title="Executive Committee" description="Student leaders elected to serve our members and advance the association's mission."/><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{leaders.map(x=><LeaderCard key={x.name} leader={x}/>)}</div></Container></section><section className="bg-surface-muted py-16"><Container><SectionHeading title="Our founders"/><div className="mt-10 max-w-xl">{founders.map(x=><LeaderCard key={x.name} leader={x}/>)}</div></Container></section></main>}
+import type { Metadata } from "next";
+
+import { PageHeader } from "@/components/common/page-header";
+import { SectionHeading } from "@/components/common/section-heading";
+import { LeaderCard } from "@/components/sections/leader-card";
+import { LeadershipTree } from "@/components/sections/leadership-tree";
+import { Container } from "@/components/ui/container";
+import { getLeadership } from "@/sanity/lib/leaders";
+import { getPageContent } from "@/sanity/lib/pages";
+
+export const metadata: Metadata = {
+  title: "Leadership",
+  description: "Meet the MURISA Executive Committee and founders.",
+};
+
+export default async function Leadership() {
+  const [{ leaders, founders }, page] = await Promise.all([getLeadership(), getPageContent("leadership")]);
+
+  return (
+    <main id="main-content">
+      <PageHeader
+        eyebrow={page.eyebrow}
+        title={page.heading}
+        description={page.introduction}
+      />
+      <section className="py-16 sm:py-24">
+        <Container>
+          <SectionHeading
+            title={page.sectionTitle}
+            description="Student leaders elected to serve our members and advance the association's mission."
+          />
+          <LeadershipTree leaders={leaders} />
+        </Container>
+      </section>
+      <section className="bg-surface-muted py-16">
+        <Container>
+          <SectionHeading title="Our founders" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {founders.map((founder) => (
+              <LeaderCard key={founder.name} leader={founder} showRole={false} />
+            ))}
+          </div>
+        </Container>
+      </section>
+    </main>
+  );
+}

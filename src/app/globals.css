@@ -127,6 +127,33 @@ main:not(.home-page) > header ~ section:nth-of-type(even)::after { width: 11rem;
   .imigongo-band span:nth-child(3n + 1) { @apply bg-accent; }
   .imigongo-band span:nth-child(3n + 2) { @apply bg-heritage-green; }
   .imigongo-band span:nth-child(3n) { @apply bg-secondary; }
+  .leadership-tree { @apply relative mt-12 space-y-12 overflow-x-auto px-2 pb-4 pt-2; }
+  .leadership-level { @apply relative mx-auto grid items-stretch justify-center gap-6; }
+  .leadership-level[data-level="1"] { @apply w-72 grid-cols-1; }
+  .leadership-level[data-level="2"] { @apply w-[42rem] grid-cols-2; }
+  .leadership-level[data-level="3"],
+  .leadership-level[data-level="4"],
+  .leadership-level[data-level="5"] { @apply w-[52rem] grid-cols-3; }
+  .leadership-level:not(:first-child)::before { content: ""; @apply absolute -top-6 left-1/2 h-6 w-px bg-primary/45; }
+  .leadership-level:not(:first-child)::after { content: ""; @apply absolute -top-6 left-[16.667%] right-[16.667%] h-px bg-primary/45; }
+  .leadership-level[data-level="2"]::after { @apply left-1/4 right-1/4; }
+  .leadership-node { @apply relative flex min-h-28 items-center gap-4 rounded-2xl border border-primary/20 bg-white p-4 shadow-sm; }
+  .leadership-level:not(:first-child) .leadership-node::before { content: ""; @apply absolute -top-6 left-1/2 h-6 w-px bg-primary/45; }
+}
+
+@media (max-width: 767px) {
+  .leadership-tree { @apply space-y-6 overflow-visible pl-8; }
+  .leadership-tree::before { content: ""; @apply absolute bottom-12 left-4 top-8 w-px bg-primary/45; }
+  .leadership-level,
+  .leadership-level[data-level="1"],
+  .leadership-level[data-level="2"],
+  .leadership-level[data-level="3"],
+  .leadership-level[data-level="4"],
+  .leadership-level[data-level="5"] { @apply w-full min-w-0 max-w-none grid-cols-1 gap-4; }
+  .leadership-level:not(:first-child)::before,
+  .leadership-level:not(:first-child)::after,
+  .leadership-level:not(:first-child) .leadership-node::before { @apply hidden; }
+  .leadership-node::before { content: ""; @apply absolute -left-4 top-1/2 h-px w-4 bg-primary/45; }
 }
 
 @media (prefers-reduced-motion: reduce) {

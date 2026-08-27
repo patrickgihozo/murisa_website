@@ -11,5 +11,6 @@ export const mainNavigation: readonly NavigationItem[] = [
   { label: "Gallery", href: "/gallery" },
   { label: "News", href: "/news" },
   { label: "Membership", href: "/membership" },
+  { label: "Donate", href: "/donate" },
   { label: "Contact", href: "/contact" },
 ] as const;
